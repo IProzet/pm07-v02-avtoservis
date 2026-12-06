@@ -1,0 +1,32 @@
+MySQL » 127.0.0.1:3306 » pm07_v02 » SQL command
+SQL command
+
+SELECT VERSION() AS version, DATABASE() AS db,
+       CURRENT_USER() AS account, CURRENT_ROLE() AS active_role
+version	db	account	active_role
+8.0.46-0ubuntu0.22.04.5	pm07_v02	readonly@localhost	`r_pm07_read`@`%`
+1 row (0.006 s) Edit, Explain, Export
+SELECT 'clients' AS tbl, COUNT(*) AS n, SUM(id) AS sum_id, SUM(amount) AS sum_amount FROM clients
+UNION ALL SELECT 'cars', COUNT(*), SUM(id), SUM(amount) FROM cars
+UNION ALL SELECT 'orders', COUNT(*), SUM(id), SUM(amount) FROM orders
+tbl	n	sum_id	sum_amount
+clients	4	10	100.00
+cars	4	10	100.00
+orders	4	10	100.00
+3 rows (0.016 s) Edit, Explain, Export
+SELECT VERSION() AS version, DATABASE() AS db,
+       CURRENT_USER() AS account, CURRENT_ROLE() AS active_role;
+SELECT 'clients' AS tbl, COUNT(*) AS n, SUM(id) AS sum_id, SUM(amount) AS sum_amount FROM clients
+UNION ALL SELECT 'cars', COUNT(*), SUM(id), SUM(amount) FROM cars
+UNION ALL SELECT 'orders', COUNT(*), SUM(id), SUM(amount) FROM orders;
+ Limit rows:  Stop on error Show only errors
+History
+Language: 
+
+Adminer 4.8.1
+DB: 
+SQL command Import Export Create table
+select access_probe
+select cars
+select clients
+select orders

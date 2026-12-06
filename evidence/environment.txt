@@ -1,0 +1,14 @@
+uid=1000(pm07) gid=1000(pm07) groups=1000(pm07)
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+5.15.0-208-generic
+mysql  Ver 8.0.46-0ubuntu0.22.04.5 for Linux on x86_64 ((Ubuntu))
+/usr/bin/mysql
+/usr/bin/mysqldump
+/usr/sbin/cron
+2026-12-05T22:04:03+03:00
+/home/pm07/pm07
+600 pm07 auth/client.cnf
+Filesystem     1024-blocks    Used Available Capacity Mounted on
+/dev/vda           5074592 1166912   3629152      25% /

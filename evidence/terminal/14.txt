@@ -1,0 +1,15 @@
+bash run-base.sh; echo "exit=$?"
+
+exit=0
+pm07@pm07-v02:pm07$ tail -2 logs/run.log
+
+2026-12-06T16:04:35+03:00 [INFO] START db=pm07_v02
+2026-12-06T16:04:35+03:00 [INFO] END result=OK
+pm07@pm07-v02:pm07$ grep -c 'elapsed_ms=' logs/run.log
+
+0
+pm07@pm07-v02:pm07$ wc -l out/disk.log; tail -1 out/disk.log
+
+1 out/disk.log
+2026-12-06T16:04:35+03:00 available_kib=3627352
+pm07@pm07-v02:pm07$

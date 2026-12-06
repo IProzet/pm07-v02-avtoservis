@@ -1,0 +1,15 @@
+VERSION()	CURRENT_USER()	@@partial_revokes
+8.0.46-0ubuntu0.22.04.5	root@localhost	1
+Grants for admin@localhost
+GRANT USAGE ON *.* TO `admin`@`localhost`
+GRANT ALL PRIVILEGES ON `pm07_v02`.* TO `admin`@`localhost`
+GRANT ALL PRIVILEGES ON `pm07_v02_restore`.* TO `admin`@`localhost`
+GRANT `r_pm07_admin`@`%` TO `admin`@`localhost`
+Grants for app_user@localhost
+GRANT USAGE ON *.* TO `app_user`@`localhost`
+GRANT SELECT, INSERT, UPDATE, DELETE ON `pm07_v02`.* TO `app_user`@`localhost`
+GRANT `r_pm07_app`@`%` TO `app_user`@`localhost`
+Grants for readonly@localhost
+GRANT USAGE ON *.* TO `readonly`@`localhost`
+GRANT SELECT ON `pm07_v02`.* TO `readonly`@`localhost`
+GRANT `r_pm07_read`@`%` TO `readonly`@`localhost`

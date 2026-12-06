@@ -1,0 +1,7 @@
+reference_kib=3627340 test_threshold_kib=3627341
+2026-12-06T16:04:40+03:00 available_kib=3627340
+2026-12-06T16:04:40+03:00 [INFO] START db=pm07_v02
+2026-12-06T16:04:40+03:00 [WARN] Проверка тестового порога
+2026-12-06T16:04:40+03:00 [INFO] elapsed_ms=167
+2026-12-06T16:04:40+03:00 [INFO] END result=OK
+exit=0

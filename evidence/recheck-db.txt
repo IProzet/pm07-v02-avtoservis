@@ -1,0 +1,50 @@
+2026-12-06T04:22:33+03:00
+manual.sql: OK
+pm07_v02
+tbl	n	sum_id	sum_amount
+clients	4	10	100.00
+cars	4	10	100.00
+orders	4	10	100.00
+id	value
+1	10
+tbl	id	name	event_at	amount	link_id	quantity	expires_on
+clients	1	clients 1	2026-11-04 09:00:00	10.00	1	1	2026-11-10
+cars	1	cars 1	2026-11-04 09:00:00	10.00	1	1	2026-11-10
+orders	1	orders 1	2026-11-04 09:00:00	10.00	1	1	2026-11-10
+pm07_v02_restore
+tbl	n	sum_id	sum_amount
+clients	4	10	100.00
+cars	4	10	100.00
+orders	4	10	100.00
+id	value
+1	10
+tbl	id	name	event_at	amount	link_id	quantity	expires_on
+clients	1	clients 1	2026-11-04 09:00:00	10.00	1	1	2026-11-10
+cars	1	cars 1	2026-11-04 09:00:00	10.00	1	1	2026-11-10
+orders	1	orders 1	2026-11-04 09:00:00	10.00	1	1	2026-11-10
+original & restored DB compared with submitted results: OK
+submitted manual.sql restored into empty pm07_audit_restore_06: OK
+id	value
+9001	30
+DATABASE()	CURRENT_USER()	CURRENT_ROLE()
+pm07_v02	readonly@localhost	`r_pm07_read`@`%`
+readonly INSERT
+ERROR 1142 (42000) at line 1: INSERT command denied to user 'readonly'@'localhost' for table 'access_probe'
+client_exit=1
+DATABASE()	CURRENT_USER()	CURRENT_ROLE()
+pm07_v02	readonly@localhost	`r_pm07_read`@`%`
+readonly DELETE
+ERROR 1142 (42000) at line 1: DELETE command denied to user 'readonly'@'localhost' for table 'access_probe'
+client_exit=1
+DATABASE()	CURRENT_USER()	CURRENT_ROLE()
+pm07_v02	app_user@localhost	`r_pm07_app`@`%`
+app_user CREATE TABLE
+ERROR 1142 (42000) at line 1: CREATE command denied to user 'app_user'@'localhost' for table 'forbidden_app'
+client_exit=1
+DATABASE()	CURRENT_USER()	CURRENT_ROLE()
+pm07_v02	app_user@localhost	`r_pm07_app`@`%`
+app_user CREATE USER
+ERROR 1227 (42000) at line 1: Access denied; you need (at least one of) the CREATE USER privilege(s) for this operation
+client_exit=1
+id	value
+1	10

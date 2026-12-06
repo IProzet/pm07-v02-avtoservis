@@ -1,0 +1,2 @@
+SHELL=/bin/bash
+0 * * * * /bin/bash /home/pm07/pm07/cron-run.sh >> /home/pm07/pm07/logs/cron.log 2>&1

@@ -1,0 +1,27 @@
+sql() { mysql --defaults-file="auth/$1.cnf" -NB pm07_v02 -e "$2"; }
+
+pm07@pm07-v02:pm07$ sql client 'SELECT CURRENT_USER(), CURRENT_ROLE()'
+
+admin@localhost	`r_pm07_admin`@`%`
+pm07@pm07-v02:pm07$ sql client 'CREATE TABLE check_admin (id INT); SHOW TABLES LIKE "check_admin"; DROP TABLE check_admin;'
+
+check_admin
+pm07@pm07-v02:pm07$ echo "admin DDL exit=$?"
+
+admin DDL exit=0
+pm07@pm07-v02:pm07$ sql app 'SELECT CURRENT_USER(), CURRENT_ROLE()'
+
+app_user@localhost	`r_pm07_app`@`%`
+pm07@pm07-v02:pm07$ sql app 'INSERT INTO access_probe VALUES (9001,20); UPDATE access_probe SET value=30 WHERE id=9001;'
+
+pm07@pm07-v02:pm07$ sql app 'SELECT id,value FROM access_probe WHERE id=9001; DELETE FROM access_probe WHERE id=9001;'
+
+9001	30
+pm07@pm07-v02:pm07$ echo "app CRUD exit=$?"
+
+app CRUD exit=0
+pm07@pm07-v02:pm07$ sql read 'SELECT CURRENT_USER(), CURRENT_ROLE(); SELECT * FROM access_probe;'
+
+readonly@localhost	`r_pm07_read`@`%`
+1	10
+pm07@pm07-v02:pm07$

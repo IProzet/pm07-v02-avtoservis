@@ -1,0 +1,12 @@
+db	account	active_role
+pm07_v02	readonly@localhost	`r_pm07_read`@`%`
+INSERT INTO access_probe VALUES (9002,20)
+ERROR 1142 (42000) at line 1: INSERT command denied to user 'readonly'@'localhost' for table 'access_probe'
+client_exit=1
+db	account	active_role
+pm07_v02	readonly@localhost	`r_pm07_read`@`%`
+DELETE FROM access_probe WHERE id=1
+ERROR 1142 (42000) at line 1: DELETE command denied to user 'readonly'@'localhost' for table 'access_probe'
+client_exit=1
+id	value
+1	10

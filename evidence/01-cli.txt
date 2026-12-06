@@ -1,0 +1,10 @@
+version	db
+8.0.46-0ubuntu0.22.04.5	pm07_v02
+db	account	active_role
+pm07_v02	admin@localhost	`r_pm07_admin`@`%`
+tbl	n	sum_id	sum_amount
+clients	4	10	100.00
+cars	4	10	100.00
+orders	4	10	100.00
+id	value
+1	10

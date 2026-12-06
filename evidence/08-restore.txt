@@ -1,0 +1,4 @@
+target=pm07_v02_restore initial_tables=0
+restore exit=0
+aggregates_and_probe_diff=0
+records_diff=0

@@ -1,0 +1,13 @@
+SELECT CURRENT_USER() AS account, CURRENT_ROLE() AS active_role;
++--------------------+------------------+
+| account            | active_role      |
++--------------------+------------------+
+| app_user@localhost | `r_pm07_app`@`%` |
++--------------------+------------------+
+1 row in set (0.01 sec)
+
+mysql> CREATE TABLE forbidden_app(id INT);
+ERROR 1142 (42000): CREATE command denied to user 'app_user'@'localhost' for table 'forbidden_app'
+mysql> CREATE USER 'forbidden_probe'@'localhost' IDENTIFIED BY RANDOM PASSWORD;
+ERROR 1227 (42000): Access denied; you need (at least one of) the CREATE USER privilege(s) for this operation
+mysql>

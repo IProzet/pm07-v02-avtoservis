@@ -1,0 +1,21 @@
+SELECT CURRENT_USER() AS account, CURRENT_ROLE() AS active_role;
++--------------------+-------------------+
+| account            | active_role       |
++--------------------+-------------------+
+| readonly@localhost | `r_pm07_read`@`%` |
++--------------------+-------------------+
+1 row in set (0.00 sec)
+
+mysql> INSERT INTO access_probe VALUES (9002,20);
+ERROR 1142 (42000): INSERT command denied to user 'readonly'@'localhost' for table 'access_probe'
+mysql> DELETE FROM access_probe WHERE id=1;
+ERROR 1142 (42000): DELETE command denied to user 'readonly'@'localhost' for table 'access_probe'
+mysql> SELECT * FROM access_probe;
++----+-------+
+| id | value |
++----+-------+
+|  1 |    10 |
++----+-------+
+1 row in set (0.00 sec)
+
+mysql>

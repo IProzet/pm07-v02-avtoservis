@@ -1,0 +1,21 @@
+bash run.sh; echo "exit=$?"
+
+exit=0
+pm07@pm07-v02:pm07$ tail -3 logs/run.log; tail -1 out/disk.log
+
+2026-12-06T16:04:39+03:00 [INFO] START db=pm07_v02
+2026-12-06T16:04:39+03:00 [INFO] elapsed_ms=135
+2026-12-06T16:04:39+03:00 [INFO] END result=OK
+2026-12-06T16:04:39+03:00 available_kib=3627344
+pm07@pm07-v02:pm07$ bash boundaries.sh; echo "boundary checks exit=$?"
+
+boundary checks exit=0
+pm07@pm07-v02:pm07$ head -1 evidence/warn.txt; grep WARN logs/run.log | tail -1
+
+reference_kib=3627340 test_threshold_kib=3627341
+2026-12-06T16:04:40+03:00 [WARN] Проверка тестового порога
+pm07@pm07-v02:pm07$ tail -1 evidence/warn.txt; tail -1 out/disk.log
+
+exit=0
+2026-12-06T16:04:40+03:00 available_kib=3627340
+pm07@pm07-v02:pm07$

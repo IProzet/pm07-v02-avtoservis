@@ -1,0 +1,6 @@
+tbl	n	sum_id	sum_amount
+clients	4	10	100.00
+cars	4	10	100.00
+orders	4	10	100.00
+id	value
+1	10

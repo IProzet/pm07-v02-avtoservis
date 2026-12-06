@@ -1,0 +1,43 @@
+db() { mysql --defaults-file=auth/client.cnf --batch --raw "$@"; }
+
+pm07@pm07-v02:pm07$ db pm07_v02_restore -N -e 'SHOW TABLES' | wc -l
+
+0
+pm07@pm07-v02:pm07$ db pm07_v02_restore < manual.sql; echo "restore exit=$?"
+
+restore exit=0
+pm07@pm07-v02:pm07$ db pm07_v02_restore -N -e 'SELECT DATABASE()'
+
+pm07_v02_restore
+pm07@pm07-v02:pm07$ for q in checks records; do db pm07_v02 < sql/$q.sql > /tmp/src-$q; db pm07_v02_restore < sql/$q.sql > /tmp/dst-$q; done
+
+pm07@pm07-v02:pm07$ diff -u /tmp/src-checks /tmp/dst-checks; echo "checks diff=$?"
+
+checks diff=0
+pm07@pm07-v02:pm07$ diff -u /tmp/src-records /tmp/dst-records; echo "records diff=$?"
+
+records diff=0
+pm07@pm07-v02:pm07$ db --table pm07_v02_restore < sql/checks.sql
+
++---------+---+--------+------------+
+| tbl     | n | sum_id | sum_amount |
++---------+---+--------+------------+
+| clients | 4 |     10 |     100.00 |
+| cars    | 4 |     10 |     100.00 |
+| orders  | 4 |     10 |     100.00 |
++---------+---+--------+------------+
++----+-------+
+| id | value |
++----+-------+
+|  1 |    10 |
++----+-------+
+pm07@pm07-v02:pm07$ db --table pm07_v02_restore < sql/records.sql
+
++---------+----+-----------+---------------------+--------+---------+----------+------------+
+| tbl     | id | name      | event_at            | amount | link_id | quantity | expires_on |
++---------+----+-----------+---------------------+--------+---------+----------+------------+
+| clients |  1 | clients 1 | 2026-11-04 09:00:00 |  10.00 |       1 |        1 | 2026-11-10 |
+| cars    |  1 | cars 1    | 2026-11-04 09:00:00 |  10.00 |       1 |        1 | 2026-11-10 |
+| orders  |  1 | orders 1  | 2026-11-04 09:00:00 |  10.00 |       1 |        1 | 2026-11-10 |
++---------+----+-----------+---------------------+--------+---------+----------+------------+
+pm07@pm07-v02:pm07$

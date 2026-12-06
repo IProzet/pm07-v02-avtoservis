@@ -1,0 +1,19 @@
+cat config.env
+
+DB="pm07_v02"
+CLIENT="/usr/bin/mysql"
+DUMP="/usr/bin/mysqldump"
+AUTH="$WORK/auth/client.cnf"
+AS_OF="2026-11-04"
+pm07@pm07-v02:pm07$ stat -c '%a %n' auth/client.cnf
+
+600 auth/client.cnf
+pm07@pm07-v02:pm07$ sed -n '/^run_task() {/,/^}/p' run.sh
+
+run_task() {
+    available=$(df -Pk "$WORK" | awk 'NR==2 {print $4}')
+    test -n "$available"
+    printf '%s available_kib=%s\n' "$(date -Is)" "$available" >> "$WORK/out/disk.log"
+    if (( available < 1048576 )); then log WARN "Свободно менее 1 GiB"; fi
+}
+pm07@pm07-v02:pm07$

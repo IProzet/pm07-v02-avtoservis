@@ -1,0 +1,22 @@
+mysqldump --defaults-file=auth/client.cnf --single-transaction --no-tablespaces \
+
+> 
+  --set-gtid-purged=OFF --default-character-set=utf8mb4 pm07_v02 > /tmp/verify.sql
+
+pm07@pm07-v02:pm07$ echo "mysqldump exit=$?"
+
+mysqldump exit=0
+pm07@pm07-v02:pm07$ diff -I '^-- Dump completed on' manual.sql /tmp/verify.sql
+
+pm07@pm07-v02:pm07$ echo "dump content diff=$?"
+
+dump content diff=0
+pm07@pm07-v02:pm07$ realpath manual.sql; wc -c manual.sql
+
+/home/pm07/pm07/manual.sql
+4950 manual.sql
+pm07@pm07-v02:pm07$ sha256sum manual.sql; sha256sum -c manual.sql.sha256
+
+3481d465b30bc5dae59131265d66533ffc8af67f6ef13c22af573df10dae023e  manual.sql
+manual.sql: OK
+pm07@pm07-v02:pm07$

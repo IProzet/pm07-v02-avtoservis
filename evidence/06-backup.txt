@@ -1,0 +1,5 @@
+source=pm07_v02 destination=/home/pm07/pm07/manual.sql
+mysqldump exit=0
+manual.sql 4950 bytes
+3481d465b30bc5dae59131265d66533ffc8af67f6ef13c22af573df10dae023e  manual.sql
+manual.sql: OK

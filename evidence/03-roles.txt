@@ -1,0 +1,16 @@
+admin: CREATE TABLE check_admin; DROP TABLE check_admin
+db	account	active_role
+pm07_v02	admin@localhost	`r_pm07_admin`@`%`
+Tables_in_pm07_v02 (check_admin)
+check_admin
+admin DDL exit=0
+app_user: INSERT 9001/20; UPDATE value=30; SELECT; DELETE
+db	account	active_role
+pm07_v02	app_user@localhost	`r_pm07_app`@`%`
+id	value
+9001	30
+app_user CRUD exit=0
+db	account	active_role
+pm07_v02	readonly@localhost	`r_pm07_read`@`%`
+id	value
+1	10

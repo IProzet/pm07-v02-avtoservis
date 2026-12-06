@@ -1,0 +1,19 @@
+wc -l out/disk.log
+
+4 out/disk.log
+pm07@pm07-v02:pm07$ grep 'df -Pk' run-test.sh
+
+    available=$(df -Pk "$WORK/check02-missing" | awk 'NR==2 {print $4}')
+pm07@pm07-v02:pm07$ bash run-test.sh; echo "exit=$?"
+
+df: /home/pm07/pm07/check02-missing: No such file or directory
+exit=1
+pm07@pm07-v02:pm07$ tail -3 logs/run.log
+
+2026-12-06T16:04:45+03:00 [INFO] START db=pm07_v02
+2026-12-06T16:04:45+03:00 [ERROR] exit=1
+2026-12-06T16:04:45+03:00 [ERROR] exit=1
+pm07@pm07-v02:pm07$ wc -l out/disk.log
+
+4 out/disk.log
+pm07@pm07-v02:pm07$
